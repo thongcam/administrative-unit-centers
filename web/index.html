@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tâm Trực Quan Các Đơn Vị Hành Chính Việt Nam</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <h1>Tâm Trực Quan Các Phường/Xã Việt Nam</h1>
+      <p class="subtitle">Ranh giới và tâm trực quan của từng phường, xã</p>
+
+      <label for="search-input">Tìm phường/xã theo tên</label>
+      <input id="search-input" type="text" placeholder="VD: Ba Đình" autocomplete="off" />
+      <div id="search-results" class="results-list"></div>
+
+      <label for="province-select">Lọc theo tỉnh/thành phố</label>
+      <select id="province-select">
+        <option value="">Tất cả tỉnh/thành</option>
+      </select>
+
+      <label for="ward-search-input">Đi đến phường/xã</label>
+      <input
+        id="ward-search-input"
+        type="text"
+        placeholder="Chọn tỉnh/thành trước"
+        autocomplete="off"
+        disabled
+      />
+      <div id="ward-search-results" class="results-list"></div>
+
+      <div id="info-box" class="info-box hidden"></div>
+
+      <div class="download-section">
+        <label>Tải toàn bộ dữ liệu</label>
+        <div class="download-buttons">
+          <a class="download-btn" href="downloads/visual-centers.json" download>JSON</a>
+          <a class="download-btn" href="downloads/visual-centers.csv" download>CSV</a>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div><span class="dot"></span> Tâm trực quan của phường/xã</div>
+        <div><span class="line province-line"></span> Ranh giới tỉnh/thành</div>
+        <div><span class="line ward-line"></span> Ranh giới phường/xã (khi chọn)</div>
+        <div><span class="dot sovereignty-dot"></span> Hoàng Sa &amp; Trường Sa (luôn hiển thị nhãn)</div>
+      </div>
+
+      <p class="footer-note">
+        Dữ liệu: <a href="https://github.com/thanglequoc/vietnamese-provinces-database" target="_blank" rel="noopener">
+        thanglequoc/vietnamese-provinces-database</a>
+      </p>
+    </aside>
+    <main id="map"></main>
+  </div>
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <p>Đang tải dữ liệu phường/xã&hellip;</p>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="app.js"></script>
+</body>
+</html>

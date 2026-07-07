@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(node -e ' *)",
+      "Bash(npm view *)",
+      "Bash(node scripts/fetch-data.mjs)",
+      "Bash(node scripts/build.mjs)",
+      "Bash(curl -s \"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\" -o /tmp/leaflet.css)",
+      "Bash(curl -s \"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\" -o leaflet_check.css)",
+      "Bash(curl -sL \"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\")",
+      "Bash(openssl dgst *)",
+      "Bash(openssl base64 *)",
+      "Bash(curl -sL \"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\")",
+      "Bash(pkill -f \"serve web\")",
+      "Bash(pkill -f \"npx serve\")",
+      "Bash(npx serve *)",
+      "Bash(curl -sf http://localhost:5173/index.html)",
+      "Bash(node *)",
+      "Bash(curl -sI \"https://a.basemaps.cartocdn.com/light_all/8/208/116.png\")",
+      "Bash(curl -s \"https://a.basemaps.cartocdn.com/light_all/8/208/116.png\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5173/downloads/visual-centers.json)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5173/downloads/visual-centers.csv)"
+    ]
+  }
+}

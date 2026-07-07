@@ -1,0 +1,19 @@
+{
+  "name": "administrative-unit-centers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Visual centers of Vietnam's administrative units (wards) mapped and exported as JSON",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "npx serve web"
+  },
+  "dependencies": {
+    "@mapbox/polylabel": "^1.0.2",
+    "@turf/area": "^7.1.0",
+    "@turf/boolean-point-in-polygon": "^7.1.0",
+    "adm-zip": "^0.5.16",
+    "mapshaper": "^0.6.65"
+  }
+}
