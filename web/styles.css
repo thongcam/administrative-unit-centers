@@ -1,0 +1,318 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #fafafa;
+  transition: opacity 0.25s ease;
+}
+
+#loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading-overlay p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+#loading-overlay .spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #ddd;
+  border-top-color: #e6550d;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+#loading-overlay.error .spinner {
+  display: none;
+}
+
+#loading-overlay.error p {
+  color: #a50026;
+  font-weight: 600;
+  max-width: 280px;
+  text-align: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#panel {
+  width: 320px;
+  min-width: 320px;
+  padding: 16px;
+  overflow-y: auto;
+  background: #fafafa;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#map {
+  flex: 1;
+  height: 100%;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0 0 2px 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #666;
+  margin: 0 0 8px 0;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+  margin-top: 6px;
+}
+
+input, select {
+  font-size: 14px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+}
+
+input:disabled {
+  background: #eee;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.results-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+.results-list:not(:empty) {
+  border: 1px solid #ddd;
+  margin-top: 4px;
+}
+
+.result-item {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-item:hover {
+  background: #eef4ff;
+}
+
+.result-item .result-province {
+  color: #777;
+  font-size: 11px;
+}
+
+.info-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.info-box.hidden {
+  display: none;
+}
+
+.info-box h3 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+}
+
+.visual-center-callout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff3ea;
+  border: 1px solid #e6550d;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 6px 0 8px 0;
+}
+
+.visual-center-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e6550d;
+  border: 2px solid #9e3d00;
+}
+
+.visual-center-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9e3d00;
+}
+
+.visual-center-coords {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.info-box dl {
+  margin: 0;
+}
+
+.info-box dt {
+  font-weight: 600;
+  color: #555;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.info-box dd {
+  margin: 0;
+}
+
+.download-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.download-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.download-btn {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  border: 1px solid #3182bd;
+  border-radius: 6px;
+  color: #3182bd;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.download-btn:hover {
+  background: #3182bd;
+  color: #fff;
+}
+
+.legend {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+  font-size: 12px;
+  color: #444;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legend .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e6550d;
+  border: 1px solid #9e3d00;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.legend .sovereignty-dot {
+  background: #ffcd00;
+  border: 1px solid #a50026;
+}
+
+.legend .line {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.legend .province-line {
+  border-color: #3182bd;
+}
+
+.legend .ward-line {
+  border-color: #31a354;
+}
+
+.footer-note {
+  font-size: 11px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.footer-note a {
+  color: #777;
+}
+
+.ward-label {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+  text-shadow:
+    -1px -1px 0 #fff, 1px -1px 0 #fff,
+    -1px 1px 0 #fff, 1px 1px 0 #fff;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip.ward-label {
+  padding: 0;
+}
+
+.sovereignty-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #a50026;
+}
