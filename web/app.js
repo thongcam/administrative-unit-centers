@@ -63,6 +63,10 @@
       const alwaysShow = SOVEREIGNTY_WARD_CODES.has(feature.properties.wardCode);
       const shouldShow = alwaysShow || inFilteredProvince || (showByZoom && bounds.contains(marker.getLatLng()));
       tooltip.setOpacity(shouldShow ? 0.95 : 0);
+      // The label is interactive (clickable) but must not swallow map clicks
+      // while invisible, so its hit area only exists while actually shown.
+      const el = tooltip.getElement();
+      if (el) el.style.pointerEvents = shouldShow ? 'auto' : 'none';
     }
   }
 
@@ -104,6 +108,19 @@
     marker.getTooltip() && marker.getTooltip().setOpacity(0.95);
   }
 
+  // Focuses a ward, first switching the province filter (and its green
+  // boundary layer) to that ward's province if it isn't already active. This
+  // is the entry point for every user-initiated ward selection: clicking a
+  // center dot, its name label, a ward boundary polygon, or a search result.
+  async function selectWard(feature, marker) {
+    const provinceCode = feature.properties.provinceCode;
+    if (state.currentProvinceFilter !== provinceCode) {
+      document.getElementById('province-select').value = provinceCode;
+      await setProvinceFilter(provinceCode, { fitBounds: false });
+    }
+    focusWard(feature, marker);
+  }
+
   async function loadProvinceWards(provinceCode) {
     if (state.wardLayerCache.has(provinceCode)) {
       return state.wardLayerCache.get(provinceCode);
@@ -120,13 +137,17 @@
       },
       onEachFeature: (feature, lyr) => {
         lyr.bindTooltip(feature.properties.name, { sticky: true, className: 'ward-label', opacity: 0.9, direction: 'top' });
+        lyr.on('click', () => {
+          const entry = state.centersByCode.get(feature.properties.wardCode);
+          if (entry) selectWard(entry.feature, entry.marker);
+        });
       },
     });
     state.wardLayerCache.set(provinceCode, layer);
     return layer;
   }
 
-  async function setProvinceFilter(provinceCode) {
+  async function setProvinceFilter(provinceCode, { fitBounds = true } = {}) {
     state.currentProvinceFilter = provinceCode;
     resetWardSearch(provinceCode);
 
@@ -143,7 +164,9 @@
     const layer = await loadProvinceWards(provinceCode);
     layer.addTo(map);
     state.activeWardLayer = layer;
-    map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+    if (fitBounds) {
+      map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+    }
     updateLabelVisibility();
   }
 
@@ -167,7 +190,7 @@
       item.className = 'result-item';
       item.innerHTML = `${feature.properties.fullName || feature.properties.name}<div class="result-province">${feature.properties.provinceName}</div>`;
       item.addEventListener('click', () => {
-        focusWard(feature, marker);
+        selectWard(feature, marker);
         resultsEl.innerHTML = '';
         inputEl.value = feature.properties.name;
       });
@@ -247,9 +270,13 @@
         offset: [0, -4],
         className: isSovereignty ? 'ward-label sovereignty-label' : 'ward-label',
         opacity: 0,
+        interactive: true,
       });
+      // Interactive tooltips fire their own events rather than the marker's,
+      // so clicking the name label needs its own listener to the same handler.
+      marker.getTooltip().on('click', () => selectWard(feature, marker));
 
-      marker.on('click', () => focusWard(feature, marker));
+      marker.on('click', () => selectWard(feature, marker));
 
       state.centerMarkers.push({ marker, feature });
       state.centersByCode.set(feature.properties.wardCode, { marker, feature });
